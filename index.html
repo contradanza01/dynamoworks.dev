@@ -67,9 +67,6 @@ section{padding:96px 0;border-top:1px solid var(--line)}
 .flist svg{width:18px;height:18px;stroke:#ff4fa3;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .flist b{display:block;font-weight:600;font-size:15px}
 .flist span{color:var(--muted);font-size:14px}
-.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
-.stack span{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
-
 .stage{position:relative;padding:0 0 60px 0}
 .browser{border-radius:12px;overflow:hidden;border:1px solid #2a2e34;background:#1a1d21;box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.02)}
 .browser .bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #2a2e34}
@@ -86,6 +83,8 @@ section{padding:96px 0;border-top:1px solid var(--line)}
 .shot .img{aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line)}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s}
 .shot:hover img{transform:scale(1.03)}
+.shot img.trim{transform:scale(1.02);transform-origin:center top}
+.shot:hover img.trim{transform:scale(1.05)}
 .shot .cap{padding:18px 20px}
 .shot b{display:block;font-size:15px;margin-bottom:4px}
 .shot span{font-size:13.5px;color:var(--muted)}
@@ -130,7 +129,7 @@ section{padding:96px 0;border-top:1px solid var(--line)}
 .phase li::before{content:"→";position:absolute;left:0;color:var(--c)}
 
 /* contact */
-.contact{text-align:center}
+.contact{min-height:calc(100dvh - 64px);display:flex;flex-direction:column;justify-content:center;text-align:center}
 .contact .sec-desc{margin:0 auto 32px}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -189,7 +188,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
             <li><div class="fi"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></div><div><b>Learning panel</b><span>Highlight any phrase in the chat to look it up and save it with a Korean meaning.</span></div></li>
           </ul>
           <!-- 서브도메인 연결 후 주석 해제: <div class="cta" style="justify-content:flex-start;margin-top:32px"><a class="btn primary" href="https://heyjade.dynamoworks.dev" target="_blank" rel="noopener">Try HeyJade →</a></div> -->
-          <div class="stack"><span>Next.js</span><span>Supabase</span><span>Groq</span><span>Azure TTS</span><span>Vercel</span></div>
         </div>
         <div class="stage reveal">
           <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="assets/heyjade/chat-panel.webp" alt="HeyJade chat with learning panel" loading="lazy"></div>
@@ -199,7 +197,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
       <div class="shots">
         <div class="shot reveal"><div class="img"><img src="assets/heyjade/persona-desktop.webp" alt="Persona selection" loading="lazy"></div><div class="cap"><b>Choose who to talk to</b><span>Filter personas and start a chat in one tap.</span></div></div>
-        <div class="shot reveal"><div class="img"><img src="assets/heyjade/chat-correction.webp" alt="Real-time grammar correction" loading="lazy"></div><div class="cap"><b>Corrected in real time</b><span>Each reply comes with fixes for what you just wrote.</span></div></div>
+        <div class="shot reveal"><div class="img"><img class="trim" src="assets/heyjade/chat-correction.webp" alt="Real-time grammar correction" loading="lazy"></div><div class="cap"><b>Corrected in real time</b><span>Each reply comes with fixes for what you just wrote.</span></div></div>
         <div class="shot reveal"><div class="img"><img src="assets/heyjade/signin.webp" alt="HeyJade sign-in" loading="lazy" style="object-position:left center"></div><div class="cap"><b>Sign in with Google</b><span>Progress and saved expressions follow you across devices.</span></div></div>
       </div>
     </div>
